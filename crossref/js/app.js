@@ -38,11 +38,25 @@
 
   /* ── helpers ── */
 
-  function key(b, c, v) { return b + '.' + c + '.' + v; }
+  /* 引用超過 3 節的長範圍（如太 28:11-22）圖上要與單節 28:11 分開畫 */
+  function longEnd(v, vEnd) { return vEnd && vEnd - v >= 3 ? vEnd : 0; }
 
-  function refLabel(b, c, v) {
+  function key(b, c, v, vEnd) {
+    var e = longEnd(v, vEnd);
+    return b + '.' + c + '.' + v + (e ? '-' + e : '');
+  }
+
+  function refLabel(b, c, v, vEnd) {
     var bk = BOOK_BY_CODE[b];
-    return (bk ? bk.abbr : '?') + ' ' + c + ':' + v;
+    var e = longEnd(v, vEnd);
+    return (bk ? bk.abbr : '?') + ' ' + c + ':' + v + (e ? '-' + e : '');
+  }
+
+  /* 節點 id → [b,c,v,vEnd]（vEnd 為 0 表示單節；長範圍本身就是一個可選取的節點） */
+  function idToRef(id) {
+    var p = String(id).split('.').map(function (x) { return parseInt(x, 10); });
+    var m = /-(\d+)$/.exec(String(id));
+    return [p[0], p[1], p[2], m ? Number(m[1]) : 0];
   }
 
   function passageLabel(p) {
@@ -99,10 +113,10 @@
     if (nodes.get(id)) nodes.update(Object.assign({ id: id }, nodeColors(nodeState(id))));
   }
 
-  function ensureNode(b, c, v) {
-    var id = key(b, c, v);
+  function ensureNode(b, c, v, vEnd) {
+    var id = key(b, c, v, vEnd);
     if (!nodes.get(id)) {
-      nodes.add(Object.assign({ id: id, label: refLabel(b, c, v) }, nodeColors(nodeState(id))));
+      nodes.add(Object.assign({ id: id, label: refLabel(b, c, v, vEnd) }, nodeColors(nodeState(id))));
     }
     return id;
   }
@@ -204,13 +218,14 @@
 
   /* ── 一般模式主流程 ── */
 
-  function navigateTo(b, c, v) {
+  function navigateTo(b, c, v, vEnd) {
     setSelectors(b, c, v);
-    showVerse(b, c, v);
+    showVerse(b, c, v, vEnd);
   }
 
-  function showVerse(b, c, v) {
-    if (history.replaceState) history.replaceState(null, '', '#' + key(b, c, v));
+  function showVerse(b, c, v, vEnd) {
+    vEnd = longEnd(v, vEnd);
+    if (history.replaceState) history.replaceState(null, '', '#' + key(b, c, v, vEnd));
     setBusy(true);
     var flag = { stale: false };
     Promise.all([
@@ -220,18 +235,20 @@
       hideError();
       var verses = results[0], foots = results[1];
       var prev = selectedId;
-      selectedId = ensureNode(b, c, v);
+      selectedId = ensureNode(b, c, v, vEnd);
       if (prev && prev !== selectedId) restyleNode(prev);
-      addToGraph(b, c, v, foots[v] || []);
-      renderPanel(b, c, v, verses, foots, flag.stale, {});
-      network.focus(key(b, c, v), { scale: Math.max(network.getScale(), 0.8), animation: { duration: 500 } });
+      var allFoots = [];
+      for (var i = v; i <= (vEnd || v); i++) allFoots = allFoots.concat(foots[i] || []);
+      addToGraph(b, c, v, vEnd, allFoots);
+      renderPanel(b, c, v, verses, foots, flag.stale, { vEnd: vEnd });
+      network.focus(key(b, c, v, vEnd), { scale: Math.max(network.getScale(), 0.8), animation: { duration: 500 } });
     }).catch(function () {
-      showError(function () { showVerse(b, c, v); });
+      showError(function () { showVerse(b, c, v, vEnd); });
     }).finally(function () { setBusy(false); });
   }
 
-  function addToGraph(b, c, v, footEntries) {
-    var id = ensureNode(b, c, v);
+  function addToGraph(b, c, v, vEnd, footEntries) {
+    var id = ensureNode(b, c, v, vEnd);
     var refs = [];
     footEntries.forEach(function (e) {
       refs = refs.concat(RVParser.parseBeaded(e.content, b, c).refs);
@@ -241,9 +258,9 @@
       toast('圖形節點較多，可按「清除圖形」重新開始');
     }
     refs.forEach(function (r) {
-      var rid = key(r.b, r.c, r.v);
+      var rid = key(r.b, r.c, r.v, r.vEnd);
       if (rid === id) return; /* 平行經文映射可能自我參照，跳過 */
-      ensureNode(r.b, r.c, r.v);
+      ensureNode(r.b, r.c, r.v, r.vEnd);
       var eid = id + '->' + rid;
       if (!edges.get(eid)) {
         edges.add({
@@ -415,11 +432,11 @@
             RVParser.parseBeaded(e.content, p.b, p.c).refs.forEach(function (r) {
               var j = findPassage(r.b, r.c, r.v, r.vEnd);
               if (j === i) return; /* 段落內部串珠不畫 */
-              var conn = { f: [p.b, p.c, v], t: [r.b, r.c, r.v], pi: i };
+              var conn = { f: [p.b, p.c, v], t: [r.b, r.c, r.v, longEnd(r.v, r.vEnd)], pi: i };
               if (j !== -1) {
                 (directs[i + '>' + j] = directs[i + '>' + j] || []).push(conn);
               } else {
-                var bk = key(r.b, r.c, r.v);
+                var bk = key(r.b, r.c, r.v, r.vEnd);
                 var br = (bridges[bk] = bridges[bk] || { set: {}, conns: [] });
                 br.set[i] = 1;
                 br.conns.push(conn);
@@ -430,7 +447,7 @@
       });
 
       function connText(cn) {
-        return refLabel(cn.f[0], cn.f[1], cn.f[2]) + ' → ' + refLabel(cn.t[0], cn.t[1], cn.t[2]);
+        return refLabel(cn.f[0], cn.f[1], cn.f[2]) + ' → ' + refLabel(cn.t[0], cn.t[1], cn.t[2], cn.t[3]);
       }
 
       focusData = { directs: [], bridges: [] };
@@ -460,10 +477,12 @@
         bridgeKeys = bridgeKeys.slice(0, BRIDGE_CAP);
       }
       bridgeKeys.forEach(function (k) {
-        var parts = k.split('.').map(Number);
+        var parts = idToRef(k);
+        var kEnd = /-(\d+)$/.exec(k);
+        var vEnd = kEnd ? Number(kEnd[1]) : 0;
         var br = bridges[k];
-        focusData.bridges.push({ id: k, b: parts[0], c: parts[1], v: parts[2], conns: br.conns });
-        nodes.add(Object.assign({ id: k, label: refLabel(parts[0], parts[1], parts[2]) }, bridgeNodeStyle()));
+        focusData.bridges.push({ id: k, b: parts[0], c: parts[1], v: parts[2], vEnd: vEnd, conns: br.conns });
+        nodes.add(Object.assign({ id: k, label: refLabel(parts[0], parts[1], parts[2], vEnd) }, bridgeNodeStyle()));
         Object.keys(br.set).forEach(function (i) {
           var mine = br.conns.filter(function (cn) { return cn.pi === Number(i); });
           edges.add({
@@ -519,7 +538,7 @@
         var label = refLabel(r.b, r.c, r.v) + (r.vEnd ? '-' + r.vEnd : '');
         var chip = el('button', 'ref-chip' + (r.cf ? ' cf' : ''), (r.cf ? '參 ' : '') + label);
         chip.title = r.text;
-        chip.onclick = function () { onRef(r.b, r.c, r.v); };
+        chip.onclick = function () { onRef(r.b, r.c, r.v, r.vEnd); };
         row.appendChild(chip);
       });
       parsed.unparsed.forEach(function (u) {
@@ -554,12 +573,31 @@
       panel.appendChild(back);
     }
 
-    panel.appendChild(el('div', 'verse-ref', bk.name + ' ' + c + ':' + v));
+    var vEnd = opts.vEnd || 0, last = vEnd || v, isRange = last > v;
+    panel.appendChild(el('div', 'verse-ref', bk.name + ' ' + c + ':' + v + (isRange ? '-' + last : '')));
     if (stale) panel.appendChild(el('p', 'status-note', '目前無法連線，顯示快取內容。'));
-    panel.appendChild(el('div', 'verse-text', verses[v] || '（查無此節經文）'));
+    if (!isRange) {
+      panel.appendChild(el('div', 'verse-text', verses[v] || '（查無此節經文）'));
+    } else {
+      for (var vi = v; vi <= last; vi++) {
+        var vt = el('div', 'verse-text');
+        vt.appendChild(el('span', 'passage-verse-num', c + ':' + vi + ' '));
+        vt.appendChild(document.createTextNode(verses[vi] || '（查無此節經文）'));
+        panel.appendChild(vt);
+      }
+    }
 
     panel.appendChild(el('div', 'section-label', '串　珠'));
-    appendFootRows(panel, b, c, foots[v] || [], opts.lite ? showVerseLite : navigateTo);
+    var onRef = opts.lite ? showVerseLite : navigateTo;
+    if (!isRange) {
+      appendFootRows(panel, b, c, foots[v] || [], onRef);
+    } else {
+      for (var fi = v; fi <= last; fi++) {
+        if (!(foots[fi] || []).length) continue;
+        panel.appendChild(el('div', 'bridge-title', c + ':' + fi));
+        appendFootRows(panel, b, c, foots[fi], onRef);
+      }
+    }
     if (opts.lite) {
       panel.appendChild(el('p', 'fine-print', '焦點模式中，點串珠只切換側欄內容，不會加進圖裡。'));
     }
@@ -579,7 +617,8 @@
       notesBody.appendChild(el('p', 'status-note', '載入中…'));
       RVApi.getChapterFootnotes(b, c).then(function (notes) {
         notesBody.innerHTML = '';
-        var list = notes[v] || [];
+        var list = [];
+        for (var ni = v; ni <= last; ni++) list = list.concat(notes[ni] || []);
         if (!list.length) {
           notesBody.appendChild(el('p', 'empty-note', '本節沒有註解。'));
           return;
@@ -620,7 +659,7 @@
     var line = el('div', 'conn-line');
     var from = el('button', 'ref-chip', refLabel(cn.f[0], cn.f[1], cn.f[2]));
     from.onclick = function () { showVerseLite(cn.f[0], cn.f[1], cn.f[2]); };
-    var to = el('button', 'ref-chip', refLabel(cn.t[0], cn.t[1], cn.t[2]));
+    var to = el('button', 'ref-chip', refLabel(cn.t[0], cn.t[1], cn.t[2], cn.t[3]));
     to.onclick = function () { showVerseLite(cn.t[0], cn.t[1], cn.t[2]); };
     line.appendChild(from);
     line.appendChild(el('span', 'conn-arrow', '→'));
@@ -658,7 +697,7 @@
       panel.appendChild(el('p', 'fine-print', '被兩個以上焦點段落共同引用的經節。'));
       focusData.bridges.forEach(function (br) {
         var group = el('div', 'bridge-group');
-        group.appendChild(el('div', 'bridge-title', refLabel(br.b, br.c, br.v)));
+        group.appendChild(el('div', 'bridge-title', refLabel(br.b, br.c, br.v, br.vEnd)));
         br.conns.forEach(function (cn) { group.appendChild(connLine(cn)); });
         panel.appendChild(group);
       });
@@ -756,13 +795,13 @@
       if (focusPassages) {
         if (id.indexOf('p:') === 0) renderPassagePanel(Number(id.slice(2)));
         else {
-          var bp = id.split('.').map(Number);
+          var bp = idToRef(id);
           showVerseLite(bp[0], bp[1], bp[2]);
         }
         return;
       }
-      var parts = id.split('.').map(Number);
-      navigateTo(parts[0], parts[1], parts[2]);
+      var parts = idToRef(id);
+      navigateTo(parts[0], parts[1], parts[2], parts[3]);
     });
   }
 
@@ -808,7 +847,7 @@
     if (/[?&]test=1/.test(location.search)) RVParser.selfTest();
 
     var mf = /^#f=(.+)$/.exec(location.hash);
-    var m = /^#(\d+)\.(\d+)\.(\d+)$/.exec(location.hash);
+    var m = /^#(\d+)\.(\d+)\.(\d+)(?:-(\d+))?$/.exec(location.hash);
     if (mf) {
       var txt = mf[1];
       try { txt = decodeURIComponent(mf[1]); } catch (e) {}
@@ -825,7 +864,7 @@
         setSelectors(43, 3, 16);
       }
     } else if (m) {
-      navigateTo(Number(m[1]), Number(m[2]), Number(m[3]));
+      navigateTo(Number(m[1]), Number(m[2]), Number(m[3]), Number(m[4] || 0));
     } else {
       /* 預設起點：約翰福音 3:16 */
       setSelectors(43, 3, 16);
