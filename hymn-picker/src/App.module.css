@@ -40,6 +40,11 @@
   white-space: nowrap;
 }
 
+/* 只有第一個連結負責把整組推到右邊 */
+.navLink + .navLink {
+  margin-left: 0;
+}
+
 .navLink:hover {
   text-decoration: underline;
 }

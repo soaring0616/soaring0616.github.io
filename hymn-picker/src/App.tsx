@@ -1,6 +1,7 @@
 import { HashRouter, Link, Route, Routes } from 'react-router-dom';
 import Home from './pages/Home';
 import HymnDetail from './pages/HymnDetail';
+import HymnRef from './pages/HymnRef';
 import SundayPicks from './pages/SundayPicks';
 import styles from './App.module.css';
 
@@ -27,6 +28,9 @@ export default function App() {
           <Link className={styles.navLink} to="/sunday">
             主日豫選紀錄
           </Link>
+          <Link className={styles.navLink} to="/ref">
+            詩歌參考講義
+          </Link>
           {/* 回到 soaring0616.github.io 首頁。這是站內另一頁，不走 React Router，用一般 <a> */}
           <a className={styles.homeLink} href="/">
             ← 回首頁
@@ -38,6 +42,7 @@ export default function App() {
             <Route path="/" element={<Home />} />
             <Route path="/hymn/:id" element={<HymnDetail />} />
             <Route path="/sunday" element={<SundayPicks />} />
+            <Route path="/ref" element={<HymnRef />} />
             {/* 打錯網址就回首頁 */}
             <Route path="*" element={<Home />} />
           </Routes>

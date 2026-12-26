@@ -2,6 +2,7 @@ import type {
   CategoryMap,
   Hymn,
   HymnIndexEntry,
+  HymnRefFile,
   MeetingType,
   SundayPicksFile,
   ThemeTagFile,
@@ -57,6 +58,10 @@ export function loadThemeTags(): Promise<ThemeTagFile> {
 
 export function loadSundayPicks(): Promise<SundayPicksFile> {
   return fetchJson<SundayPicksFile>('data/sunday_picks.json');
+}
+
+export function loadHymnRef(): Promise<HymnRefFile> {
+  return fetchJson<HymnRefFile>('data/hymn_ref.json');
 }
 
 export function loadMeetingTypes(): Promise<MeetingType[]> {

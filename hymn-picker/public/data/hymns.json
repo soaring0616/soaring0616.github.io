@@ -12197,5 +12197,348 @@
         "url": "https://www.hymnal.net/en/hymn/ts/628"
       }
     ]
+  },
+  {
+    "id": "h-450",
+    "book": "hymnal",
+    "no": 450,
+    "title": "靈生靈靈拜靈",
+    "firstLine": "神之於人一切正常故事",
+    "categories": [],
+    "key": "G大調",
+    "time": "4/4",
+    "hasChorus": true,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/450",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "李常受 1961 年所寫 85 首新詩之一；曲 Theodore E. Perkins (1831–1912)；分類「經歷神／在靈裡」。",
+        "source": "《認識詩歌》第一課、hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/450"
+      }
+    ]
+  },
+  {
+    "id": "h-598",
+    "book": "hymnal",
+    "no": 598,
+    "title": "教會是主的身體",
+    "firstLine": "教會是主的身體，也是神的居所",
+    "categories": [],
+    "key": "降E大調",
+    "time": "4/4",
+    "meter": "7.6.7.6.D",
+    "hasChorus": false,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/598",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "李常受 1961 年所寫 85 首新詩之一；曲 Samuel Sebastian Wesley (1810–1876)；分類「召會／定義」。",
+        "source": "《認識詩歌》第一課、hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/598"
+      }
+    ]
+  },
+  {
+    "id": "h-49",
+    "book": "hymnal",
+    "no": 49,
+    "title": "父阿我們在你面前拜禮",
+    "firstLine": "父阿，我們在你面前拜禮，尊敬鄭重",
+    "categories": [],
+    "key": "降A大調",
+    "time": "3/4",
+    "meter": "10.4.10.4.10.10",
+    "hasChorus": false,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/49",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 B. G. Hardingham；曲 John Bacchus Dykes (1823–1876)；分類「敬拜父／眾子的讚美」。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/49"
+      }
+    ]
+  },
+  {
+    "id": "h-110",
+    "book": "hymnal",
+    "no": 110,
+    "title": "聽哪千萬聲音雷鳴",
+    "firstLine": "聽哪，千萬聲音雷鳴，同聲高舉神羔羊",
+    "categories": [],
+    "key": "G大調",
+    "time": "9/8",
+    "meter": "8.7.8.7",
+    "hasChorus": false,
+    "enNo": 127,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/110",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 達秘 (John Nelson Darby)；曲 Geistliche Lieder；分類「讚美主／祂的高舉」，英文版 E127。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/110"
+      }
+    ]
+  },
+  {
+    "id": "h-362",
+    "book": "hymnal",
+    "no": 362,
+    "title": "我已與基督同釘死",
+    "firstLine": "我已與基督同釘死，脫自己、罪惡、俗世",
+    "categories": [],
+    "key": "F大調",
+    "time": "3/4",
+    "meter": "8.7.8.7.D 副",
+    "hasChorus": true,
+    "enNo": 481,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/362",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 宣信 (Albert Benjamin Simpson, 1843–1919)；曲 Margaret Mae Simpson (1878–1958)；分類「與基督的聯合／聯於祂死與復活」，英文版 E481。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/362"
+      }
+    ]
+  },
+  {
+    "id": "h-372",
+    "book": "hymnal",
+    "no": 372,
+    "title": "基督是神的中心",
+    "firstLine": "基督是神的中心，祂也是神的普及",
+    "categories": [],
+    "key": "F大調",
+    "time": "3/4",
+    "meter": "7.7.7.7",
+    "hasChorus": false,
+    "enNo": 495,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/372",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 李常受 (1905–1997)；曲 Wolfgang Amadeus Mozart (1756–1791)；分類「經歷基督／作神的中心與普及」，英文版 E495。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/372"
+      }
+    ]
+  },
+  {
+    "id": "h-423",
+    "book": "hymnal",
+    "no": 423,
+    "title": "意志薄弱能力軟弱",
+    "firstLine": "意志薄弱，能力軟弱，盼望已經全都消滅",
+    "categories": [],
+    "key": "E大調",
+    "time": "3/4",
+    "meter": "8.8.8.8",
+    "hasChorus": false,
+    "enNo": 578,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/423",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 Samuel H. Wilkinson；分類「經歷基督／信靠祂」，英文版 E578。",
+        "source": "蒙特利公園市召會詩歌頁",
+        "url": "https://www.churchinmontereypark.org/Docs/sg/da/da423.htm"
+      }
+    ]
+  },
+  {
+    "id": "h-456",
+    "book": "hymnal",
+    "no": 456,
+    "title": "求主使我近十架",
+    "firstLine": "求主使我近十架！在此有一寶泉",
+    "categories": [],
+    "key": "F大調",
+    "time": "6/8",
+    "meter": "7.6.7.6 副",
+    "hasChorus": true,
+    "enNo": 1059,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/456",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 Fanny Crosby；分類「十字架的誇耀／近十字架」，英文版 E1059。",
+        "source": "蒙特利公園市召會詩歌頁",
+        "url": "https://www.churchinmontereypark.org/Docs/sg/da/da456.htm"
+      }
+    ]
+  },
+  {
+    "id": "h-646",
+    "book": "hymnal",
+    "no": 646,
+    "title": "要藉基督得勝寶血",
+    "firstLine": "要藉基督得勝寶血，勝過兇惡的仇敵",
+    "categories": [],
+    "key": "F大調",
+    "time": "3/4",
+    "meter": "8.7.8.7 副",
+    "hasChorus": true,
+    "enNo": 889,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/646",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 李常受 (1905–1997)；曲 Lowell Mason (1792–1872)；分類「屬靈的爭戰／藉血」，英文版 E889。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/646"
+      }
+    ]
+  },
+  {
+    "id": "h-701",
+    "book": "hymnal",
+    "no": 701,
+    "title": "空空空",
+    "firstLine": "日光下勞碌，有何益？令人厭，萬事無新奇",
+    "categories": [],
+    "key": "降E大調",
+    "time": "4/4",
+    "meter": "8.8.8.5 副",
+    "hasChorus": true,
+    "enNo": 1080,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/701",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 李常受 (1905–1997)；曲 J. Calvin Bushey；分類「福音／虛空與痛苦」，英文版 E1080。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/701"
+      }
+    ]
+  },
+  {
+    "id": "h-715",
+    "book": "hymnal",
+    "no": 715,
+    "title": "你墮落罪惡境",
+    "firstLine": "你墮落罪惡境，歷盡了苦情",
+    "categories": [],
+    "key": "A大調",
+    "time": "4/4",
+    "meter": "不規則",
+    "hasChorus": true,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/715",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "曲 William Howard Doane (1832–1915)；分類「福音／勸導」。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/715"
+      }
+    ]
+  },
+  {
+    "id": "h-723",
+    "book": "hymnal",
+    "no": 723,
+    "title": "需要耶穌",
+    "firstLine": "耶穌恩主是人惟一需要",
+    "categories": [],
+    "key": "降E大調",
+    "time": "2/2",
+    "meter": "不規則",
+    "hasChorus": true,
+    "enNo": 1024,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/723",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 George O. Webster；分類「福音／需要耶穌」，英文版 E1024。",
+        "source": "蒙特利公園市召會詩歌頁",
+        "url": "https://www.churchinmontereypark.org/Docs/sg/da/da723.htm"
+      }
+    ]
+  },
+  {
+    "id": "s-307",
+    "book": "supplement",
+    "no": 307,
+    "title": "我何等愛耶穌",
+    "firstLine": "有一個名我愛聽見，我愛唱它價值",
+    "categories": [],
+    "key": "F大調",
+    "time": "6/8",
+    "meter": "8.6.8.6 副",
+    "hasChorus": true,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ts/307",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 Frederick Whitfield (1829–1904)；曲 作者不詳；分類「愛慕耶穌」。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ts/307"
+      }
+    ]
+  },
+  {
+    "id": "s-835",
+    "book": "supplement",
+    "no": 835,
+    "title": "全家得救",
+    "firstLine": "何大憐憫，我眼得開識真神",
+    "categories": [],
+    "key": "降A大調",
+    "time": "2/4",
+    "meter": "11.10.11.10",
+    "hasChorus": false,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ts/835",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "分類「事奉與福音」。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ts/835"
+      }
+    ]
   }
 ]

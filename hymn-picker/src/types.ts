@@ -93,6 +93,30 @@ export interface SundayPicksFile {
   weeks: SundayWeek[];
 }
 
+/** public/data/hymn_ref.json：參考講義的重點摘要，依課分組 */
+export interface HymnRefLesson {
+  /** 網址用的代號，例如 lesson-3 */
+  id: string;
+  label: string;
+  title: string;
+  sections: {
+    heading: string;
+    /** 講義上註明的出處 */
+    source?: string;
+    /** hymns 是這一點提到的詩歌 id，畫面上變成連結 */
+    points: { text: string; hymns?: string[] }[];
+  }[];
+  /** 目錄號碼對照表（第三課） */
+  tables?: { title: string; url?: string; rows: { name: string; range: string }[] }[];
+}
+
+export interface HymnRefFile {
+  /** 書名 → 網址；出處裡的《書名》對得上就變成連結 */
+  books?: Record<string, string>;
+  /** label 不填就不顯示組名 */
+  groups: { label?: string; lessons: HymnRefLesson[] }[];
+}
+
 /** public/data/theme_tags.json：一個出處點名了哪些詩、談什麼主題 */
 export interface ThemeTagSource {
   id: string;
