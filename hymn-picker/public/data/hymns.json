@@ -12540,5 +12540,55 @@
         "url": "https://www.hymnal.net/en/hymn/ts/835"
       }
     ]
+  },
+  {
+    "id": "h-118",
+    "book": "hymnal",
+    "no": 118,
+    "title": "從前那戴荊棘的頭",
+    "firstLine": "從前那戴荊棘的頭，今戴榮耀冠冕",
+    "categories": [],
+    "key": "降A大調",
+    "time": "3/4",
+    "meter": "8.6.8.6",
+    "hasChorus": false,
+    "enNo": 141,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/118",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 Thomas Kelly (1769–1855)；曲 George Nelson Allen (1812–1877)；分類「讚美主／祂的榮耀」，英文版 E141。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/118"
+      }
+    ]
+  },
+  {
+    "id": "h-141",
+    "book": "hymnal",
+    "no": 141,
+    "title": "哦主耶穌每想到你",
+    "firstLine": "哦主耶穌，每想到你，我心便覺甘甜",
+    "categories": [],
+    "key": "降A大調",
+    "time": "6/8",
+    "meter": "8.6.8.6 副",
+    "hasChorus": true,
+    "enNo": 171,
+    "urls": {
+      "hymnal": "https://www.hymnal.net/en/hymn/ch/141",
+      "luke54": []
+    },
+    "notes": [
+      {
+        "type": "story",
+        "text": "詞 李常受 (1905–1997)；曲 作者不詳；分類「讚美主／祂的美麗」，英文版 E171。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/141"
+      }
+    ]
   }
 ]
