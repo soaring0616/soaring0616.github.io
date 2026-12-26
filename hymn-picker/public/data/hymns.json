@@ -12207,6 +12207,7 @@
     "categories": [],
     "key": "G大調",
     "time": "4/4",
+    "meter": "10.6.10.6 副",
     "hasChorus": true,
     "urls": {
       "hymnal": "https://www.hymnal.net/en/hymn/ch/450",
@@ -12351,7 +12352,7 @@
     "title": "意志薄弱能力軟弱",
     "firstLine": "意志薄弱，能力軟弱，盼望已經全都消滅",
     "categories": [],
-    "key": "E大調",
+    "key": "D大調",
     "time": "3/4",
     "meter": "8.8.8.8",
     "hasChorus": false,
@@ -12363,9 +12364,9 @@
     "notes": [
       {
         "type": "story",
-        "text": "詞 Samuel H. Wilkinson；分類「經歷基督／信靠祂」，英文版 E578。",
-        "source": "蒙特利公園市召會詩歌頁",
-        "url": "https://www.churchinmontereypark.org/Docs/sg/da/da423.htm"
+        "text": "詞 Samuel H. Wilkinson；曲 Henry Percy Smith (1825–1898)；hymnal.net 分類「經歷基督／信靠祂」，英文版 E578。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/423"
       }
     ]
   },
@@ -12388,9 +12389,9 @@
     "notes": [
       {
         "type": "story",
-        "text": "詞 Fanny Crosby；分類「十字架的誇耀／近十字架」，英文版 E1059。",
-        "source": "蒙特利公園市召會詩歌頁",
-        "url": "https://www.churchinmontereypark.org/Docs/sg/da/da456.htm"
+        "text": "詞 Fanny Jane Crosby (1820–1915)；曲 William Howard Doane (1832–1915)；hymnal.net 分類「十字架的誇耀／近十字架」，英文版 E1059。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/456"
       }
     ]
   },
@@ -12475,7 +12476,7 @@
     "title": "需要耶穌",
     "firstLine": "耶穌恩主是人惟一需要",
     "categories": [],
-    "key": "降E大調",
+    "key": "D大調",
     "time": "2/2",
     "meter": "不規則",
     "hasChorus": true,
@@ -12487,9 +12488,9 @@
     "notes": [
       {
         "type": "story",
-        "text": "詞 George O. Webster；分類「福音／需要耶穌」，英文版 E1024。",
-        "source": "蒙特利公園市召會詩歌頁",
-        "url": "https://www.churchinmontereypark.org/Docs/sg/da/da723.htm"
+        "text": "詞 李常受 (1905–1997)；曲 Charles Hutchinson Gabriel (1856–1932)；hymnal.net 分類「福音／需要耶穌」，英文版 E1024。",
+        "source": "hymnal.net 詩歌資料",
+        "url": "https://www.hymnal.net/en/hymn/ch/723"
       }
     ]
   },
