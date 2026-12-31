@@ -1,5 +1,4 @@
-@import url(fontawesome-all.min.css);
-@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,300i,400,400i");
+/* 這裡不要放 @import：它會擋住首次顯示。字型改在 index.html 的 <head> 載入；首頁沒有用到 Font Awesome 圖示。 */
 
 /*
 	Story by HTML5 UP
@@ -3251,6 +3250,11 @@ input, select, textarea {
 		opacity: 0;
 	}
 
+	/* 首圖還沒下載完（main.js 加上的 class），到了才淡入 */
+	.banner.onload-image-fade-in.is-image-pending .image img {
+		opacity: 0;
+	}
+
 	.banner.onscroll-content-fade-up .content {
 		-moz-transition: opacity 0.75s ease-in-out, -moz-transform 0.75s ease-in-out;
 		-webkit-transition: opacity 0.75s ease-in-out, -webkit-transform 0.75s ease-in-out;
@@ -6498,6 +6502,8 @@ input, select, textarea {
 			-webkit-justify-content: inherit;
 			-ms-justify-content: inherit;
 			justify-content: inherit;
+			/* 圖片延後載入時也要先撐滿寬度，否則高度是 0，圖到了會把下面的內容推走 */
+			width: 100%;
 		}
 
 		.gallery.style1 article {
@@ -6519,6 +6525,7 @@ input, select, textarea {
 				.gallery.style1 article .image img {
 					display: block;
 					width: 100%;
+					height: auto;
 					border-radius: 0;
 				}
 

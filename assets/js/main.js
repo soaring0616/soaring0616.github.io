@@ -21,11 +21,26 @@
 		});
 
 	// Play initial animations on page load.
-		$window.on('load', function() {
+		// 不等 window.load（那要等整頁的圖片都下載完）：文字馬上進場，首圖自己到了再淡入。
+			$('.banner').each(function() {
+
+				var $banner = $(this),
+					$img = $banner.find('.image img').first();
+
+				if (!$img.length || $img[0].complete)
+					return;
+
+				$banner.addClass('is-image-pending');
+
+				$img.one('load error', function() {
+					$banner.removeClass('is-image-pending');
+				});
+
+			});
+
 			window.setTimeout(function() {
 				$body.removeClass('is-preload');
 			}, 100);
-		});
 
 	// Browser fixes.
 
