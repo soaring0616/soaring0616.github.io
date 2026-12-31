@@ -7637,6 +7637,104 @@ input, select, textarea {
 		opacity: 0;
 	}
 
+/* Items (directory)：首頁的分頁目錄。左邊組名、右邊一列一個連結，要加新的分頁就多一個 <li> */
+
+	.items.directory {
+		max-width: 60rem;
+		margin: 0 auto;
+		padding: 0 3.5rem 5rem 3.5rem;
+		text-align: left;
+	}
+
+		.items.directory > section {
+			position: relative;
+			padding-left: 15rem;
+			margin: 0 0 2.5rem 0;
+		}
+
+			.items.directory > section:last-child {
+				margin-bottom: 0;
+			}
+
+		.items.directory h3 {
+			position: absolute;
+			top: 1.1rem;
+			left: 0;
+			margin: 0;
+			font-size: 0.9rem;
+			line-height: 1.65;
+			letter-spacing: 0.1em;
+			opacity: 0.65;
+		}
+
+		.items.directory ul {
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			border-bottom: solid 1px rgba(0, 0, 0, 0.2);
+		}
+
+		.items.directory li {
+			padding: 0;
+			border-top: solid 1px rgba(0, 0, 0, 0.2);
+		}
+
+		.items.directory a {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			padding: 0.85rem 0;
+			font-size: 1.5rem;
+			line-height: 1.375;
+			text-decoration: none;
+		}
+
+			/* 標題旁的小標，例如註明會連到 Instagram */
+			.items.directory a small {
+				margin: 0 auto 0 0.75rem;
+				padding: 0.2rem 0.6rem;
+				border: solid 1px rgba(0, 0, 0, 0.25);
+				border-radius: 1rem;
+				font-size: 0.7rem;
+				line-height: 1.2;
+				letter-spacing: 0.05em;
+				opacity: 0.7;
+			}
+
+			.items.directory a:after {
+				content: '\2192';
+				font-size: 1.1rem;
+				opacity: 0.4;
+				transition: transform 0.2s ease-in-out, opacity 0.2s ease-in-out;
+			}
+
+			.items.directory a:hover:after, .items.directory a:focus-visible:after {
+				opacity: 1;
+				transform: translateX(0.35rem);
+			}
+
+		@media screen and (max-width: 736px) {
+
+			.items.directory {
+				padding: 0 2rem 3rem 2rem;
+			}
+
+				.items.directory > section {
+					padding-left: 0;
+					margin-bottom: 2.5rem;
+				}
+
+				.items.directory h3 {
+					position: static;
+					margin: 0 0 0.75rem 0;
+				}
+
+				.items.directory a {
+					font-size: 1.25rem;
+				}
+
+		}
+
 /* Items (style1) */
 
 	.items.style1 {
